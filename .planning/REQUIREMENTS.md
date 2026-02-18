@@ -9,9 +9,9 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Audio Capture
 
-- [ ] **AUDIO-01**: User can see a list of available audio input devices and select one
+- [x] **AUDIO-01**: User can see a list of available audio input devices and select one
 - [ ] **AUDIO-02**: App captures real-time PCM audio from the selected device
-- [ ] **AUDIO-03**: App auto-detects M8 tracker by scanning device names, falls back to device picker if not found
+- [x] **AUDIO-03**: App auto-detects M8 tracker by scanning device names, falls back to device picker if not found
 
 ### Analysis
 
@@ -66,9 +66,9 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| AUDIO-01 | Phase 1 | Pending |
+| AUDIO-01 | Phase 1 | Complete |
 | AUDIO-02 | Phase 1 | Pending |
-| AUDIO-03 | Phase 1 | Pending |
+| AUDIO-03 | Phase 1 | Complete |
 | ANAL-01 | Phase 1 | Pending |
 | ANAL-02 | Phase 1 | Pending |
 | ANAL-03 | Phase 1 | Pending |

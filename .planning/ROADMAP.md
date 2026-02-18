@@ -31,7 +31,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Plans**: 5 plans
 
 Plans:
-- [ ] 01-01-PLAN.md — Project scaffold (deps.edn, core namespace) + audio device enumeration with M8 auto-detection
+- [x] 01-01-PLAN.md — Project scaffold (deps.edn, core namespace) + audio device enumeration with M8 auto-detection
 - [ ] 01-02-PLAN.md — PCM audio capture thread with TargetDataLine (producer side of pipeline)
 - [ ] 01-03-PLAN.md — TDD: Hann-windowed FFT and dB conversion functions (commons-math3)
 - [ ] 01-04-PLAN.md — TDD: Logarithmic frequency-to-piano-key mapping (float[88] output)
@@ -66,6 +66,6 @@ Phases execute in numeric order: 1 → 2 → 3
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Audio + Analysis Pipeline | 0/5 | Not started | - |
+| 1. Audio + Analysis Pipeline | 1/5 | In Progress|  |
 | 2. Visualization | 0/TBD | Not started | - |
 | 3. Application | 0/TBD | Not started | - |
