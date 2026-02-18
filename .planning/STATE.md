@@ -10,11 +10,11 @@ See: .planning/PROJECT.md (updated 2026-02-18)
 ## Current Position
 
 Phase: 1 of 3 (Audio + Analysis Pipeline)
-Plan: 3 of 5 in current phase
+Plan: 4 of 5 in current phase
 Status: In progress
-Last activity: 2026-02-18 — Completed 01-03: Hann-windowed FFT and dB conversion pipeline
+Last activity: 2026-02-19 — Completed 01-04: Logarithmic frequency-to-piano-key mapping
 
-Progress: [███░░░░░░░] 20%
+Progress: [████░░░░░░] 27%
 
 ## Performance Metrics
 
@@ -27,7 +27,7 @@ Progress: [███░░░░░░░] 20%
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| 01-audio-analysis-pipeline | 3 | 83 min | 28 min |
+| 01-audio-analysis-pipeline | 4 | 85 min | 21 min |
 
 **Recent Trend:**
 - Last 5 plans: 3 min, 1 min, 79 min
@@ -54,6 +54,10 @@ Recent decisions affecting current work:
 - [01-03] JAVA_HOME=/opt/homebrew/opt/openjdk@21 must be set explicitly — macOS PATH stub java errors without it
 - [01-03] Test runner uses -e (require ...) pattern, not -m clojure.test (no -main fn in clojure.test)
 - [01-03] ^Complex type hint + explicit double casts eliminate all FFT reflection warnings
+- [01-04] Piano key formula: f(n) = 440 * 2^((n-48)/12), 0-indexed (key 0=A0, key 48=A4, key 87=C8)
+- [01-04] Key boundaries use geometric mean of adjacent frequencies for correct log-scale spacing
+- [01-04] fft-bins->key-amplitudes precomputes bin->key int[] lookup table at ns load time
+- [01-04] Output is float[88] (not double[]) for memory efficiency in the atom
 
 ### Pending Todos
 
@@ -67,6 +71,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-02-18
-Stopped at: Completed 01-03-PLAN.md (Hann-windowed FFT and dB conversion pipeline)
+Last session: 2026-02-19
+Stopped at: Completed 01-04-PLAN.md (Logarithmic frequency-to-piano-key mapping)
 Resume file: None
