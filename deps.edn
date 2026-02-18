@@ -1,0 +1,6 @@
+{:paths ["src"]
+ :deps {org.clojure/clojure {:mvn/version "1.12.0"}
+        cljfx/cljfx {:mvn/version "1.9.1"}
+        org.apache.commons/commons-math3 {:mvn/version "3.6.1"}}
+ :aliases {:run {:main-opts ["-m" "spectrum.core"]}
+           :repl {:main-opts ["-m" "clojure.main"]}}}
