@@ -10,28 +10,28 @@ See: .planning/PROJECT.md (updated 2026-02-18)
 ## Current Position
 
 Phase: 1 of 3 (Audio + Analysis Pipeline)
-Plan: 1 of 5 in current phase
+Plan: 2 of 5 in current phase
 Status: In progress
-Last activity: 2026-02-18 — Completed 01-01: project bootstrap and audio device enumeration
+Last activity: 2026-02-18 — Completed 01-02: PCM audio capture thread with TargetDataLine
 
-Progress: [█░░░░░░░░░] 7%
+Progress: [██░░░░░░░░] 13%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 1
-- Average duration: 3 min
-- Total execution time: 0.05 hours
+- Total plans completed: 2
+- Average duration: 2 min
+- Total execution time: 0.07 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| 01-audio-analysis-pipeline | 1 | 3 min | 3 min |
+| 01-audio-analysis-pipeline | 2 | 4 min | 2 min |
 
 **Recent Trend:**
-- Last 5 plans: 3 min
-- Trend: Baseline (1 plan)
+- Last 5 plans: 3 min, 1 min
+- Trend: Decreasing (faster on smaller tasks)
 
 *Updated after each plan completion*
 
@@ -48,6 +48,9 @@ Recent decisions affecting current work:
 - [01-01] M8 device match pattern (?i)m8 is intentionally broad — actual USB name unknown until hardware test
 - [01-01] OpenJDK 21 selected for JVM (cljfx JavaFX 22 targets JDK 21+)
 - [01-01] select-device delegates to prompt-device-selection when M8 not found (AUDIO-01, AUDIO-03)
+- [01-02] Raw Thread used for audio capture (not future/core.async) — explicit priority control required for low-latency audio
+- [01-02] Buffer size 4096 samples/8192 bytes matches FFT window — ~93 callbacks/sec at 44100 Hz
+- [01-02] Capture thread is daemon — JVM exits cleanly without explicit stop-capture! call
 
 ### Pending Todos
 
@@ -62,5 +65,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-18
-Stopped at: Completed 01-01-PLAN.md (project bootstrap + audio device enumeration)
+Stopped at: Completed 01-02-PLAN.md (PCM audio capture thread with TargetDataLine)
 Resume file: None
