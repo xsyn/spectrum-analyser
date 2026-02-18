@@ -28,7 +28,14 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. App automatically selects the M8 if found in the device list, prompting manually otherwise
   4. FFT output for a known test tone lands in the correct piano key band (verifiable via REPL)
   5. Amplitude values are expressed in dB and change visibly when audio input level changes
-**Plans**: TBD
+**Plans**: 5 plans
+
+Plans:
+- [ ] 01-01-PLAN.md — Project scaffold (deps.edn, core namespace) + audio device enumeration with M8 auto-detection
+- [ ] 01-02-PLAN.md — PCM audio capture thread with TargetDataLine (producer side of pipeline)
+- [ ] 01-03-PLAN.md — TDD: Hann-windowed FFT and dB conversion functions (commons-math3)
+- [ ] 01-04-PLAN.md — TDD: Logarithmic frequency-to-piano-key mapping (float[88] output)
+- [ ] 01-05-PLAN.md — State atom + pipeline wiring + REPL verification checkpoint
 
 ### Phase 2: Visualization
 **Goal**: Both visual displays render correctly with M8 aesthetic, driven by live analysis data
@@ -59,6 +66,6 @@ Phases execute in numeric order: 1 → 2 → 3
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Audio + Analysis Pipeline | 0/TBD | Not started | - |
+| 1. Audio + Analysis Pipeline | 0/5 | Not started | - |
 | 2. Visualization | 0/TBD | Not started | - |
 | 3. Application | 0/TBD | Not started | - |
