@@ -5,4 +5,4 @@
  :aliases {:run {:main-opts ["-m" "spectrum.core"]}
            :repl {:main-opts ["-m" "clojure.main"]}
            :test {:extra-paths ["test"]
-                  :main-opts ["-e" "(require 'spectrum.analysis.fft-test)"]}}}
+                  :main-opts ["-e" "(require 'clojure.test)(require 'spectrum.analysis.fft-test)(require 'spectrum.analysis.mapping-test)(clojure.test/run-all-tests #\"spectrum.*\")"]}}}
