@@ -10,28 +10,28 @@ See: .planning/PROJECT.md (updated 2026-02-18)
 ## Current Position
 
 Phase: 1 of 3 (Audio + Analysis Pipeline)
-Plan: 2 of 5 in current phase
+Plan: 3 of 5 in current phase
 Status: In progress
-Last activity: 2026-02-18 — Completed 01-02: PCM audio capture thread with TargetDataLine
+Last activity: 2026-02-18 — Completed 01-03: Hann-windowed FFT and dB conversion pipeline
 
-Progress: [██░░░░░░░░] 13%
+Progress: [███░░░░░░░] 20%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 2
-- Average duration: 2 min
-- Total execution time: 0.07 hours
+- Total plans completed: 3
+- Average duration: 28 min
+- Total execution time: 1.4 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| 01-audio-analysis-pipeline | 2 | 4 min | 2 min |
+| 01-audio-analysis-pipeline | 3 | 83 min | 28 min |
 
 **Recent Trend:**
-- Last 5 plans: 3 min, 1 min
-- Trend: Decreasing (faster on smaller tasks)
+- Last 5 plans: 3 min, 1 min, 79 min
+- Trend: Variable (TDD plan with reflection debugging took longer)
 
 *Updated after each plan completion*
 
@@ -51,6 +51,9 @@ Recent decisions affecting current work:
 - [01-02] Raw Thread used for audio capture (not future/core.async) — explicit priority control required for low-latency audio
 - [01-02] Buffer size 4096 samples/8192 bytes matches FFT window — ~93 callbacks/sec at 44100 Hz
 - [01-02] Capture thread is daemon — JVM exits cleanly without explicit stop-capture! call
+- [01-03] JAVA_HOME=/opt/homebrew/opt/openjdk@21 must be set explicitly — macOS PATH stub java errors without it
+- [01-03] Test runner uses -e (require ...) pattern, not -m clojure.test (no -main fn in clojure.test)
+- [01-03] ^Complex type hint + explicit double casts eliminate all FFT reflection warnings
 
 ### Pending Todos
 
@@ -65,5 +68,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-18
-Stopped at: Completed 01-02-PLAN.md (PCM audio capture thread with TargetDataLine)
+Stopped at: Completed 01-03-PLAN.md (Hann-windowed FFT and dB conversion pipeline)
 Resume file: None

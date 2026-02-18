@@ -15,8 +15,8 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Analysis
 
-- [ ] **ANAL-01**: App performs Hann-windowed FFT on captured audio buffers
-- [ ] **ANAL-02**: App converts FFT magnitudes to decibel (dB) scale
+- [x] **ANAL-01**: App performs Hann-windowed FFT on captured audio buffers
+- [x] **ANAL-02**: App converts FFT magnitudes to decibel (dB) scale
 - [ ] **ANAL-03**: App maps FFT frequency bins to 88 piano keys (A0-C8) using logarithmic frequency bands
 
 ### Visualization
@@ -69,8 +69,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | AUDIO-01 | Phase 1 | Complete |
 | AUDIO-02 | Phase 1 | Complete |
 | AUDIO-03 | Phase 1 | Complete |
-| ANAL-01 | Phase 1 | Pending |
-| ANAL-02 | Phase 1 | Pending |
+| ANAL-01 | Phase 1 | Complete |
+| ANAL-02 | Phase 1 | Complete |
 | ANAL-03 | Phase 1 | Pending |
 | VIS-01 | Phase 2 | Pending |
 | VIS-02 | Phase 2 | Pending |
@@ -87,4 +87,4 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 ---
 *Requirements defined: 2026-02-18*
-*Last updated: 2026-02-18 after roadmap creation — all requirements mapped*
+*Last updated: 2026-02-18 after 01-03 completion — ANAL-01, ANAL-02 marked complete*
