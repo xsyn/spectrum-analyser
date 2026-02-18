@@ -3,4 +3,6 @@
         cljfx/cljfx {:mvn/version "1.9.1"}
         org.apache.commons/commons-math3 {:mvn/version "3.6.1"}}
  :aliases {:run {:main-opts ["-m" "spectrum.core"]}
-           :repl {:main-opts ["-m" "clojure.main"]}}}
+           :repl {:main-opts ["-m" "clojure.main"]}
+           :test {:extra-paths ["test"]
+                  :main-opts ["-e" "(require 'spectrum.analysis.fft-test)"]}}}
