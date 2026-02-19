@@ -47,7 +47,11 @@ Plans:
   3. Both displays are visible simultaneously on screen
   4. Display uses dark background and pixel-style rendering consistent with M8 aesthetic
   5. C notes and A4 are labeled on the key axis so orientation is instant
-**Plans**: TBD
+**Plans**: 2 plans
+
+Plans:
+- [ ] 02-01-PLAN.md — M8 color palette + cljfx window scaffold with dual canvases
+- [ ] 02-02-PLAN.md — Renderer (bar chart + spectrogram + AnimationTimer) + core wiring + visual verification
 
 ### Phase 3: Application
 **Goal**: The analyser runs as a proper desktop application that can be started, used, and stopped
@@ -67,5 +71,5 @@ Phases execute in numeric order: 1 → 2 → 3
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Audio + Analysis Pipeline | 5/5 | Complete    | 2026-02-19 |
-| 2. Visualization | 0/TBD | Not started | - |
+| 2. Visualization | 0/2 | Not started | - |
 | 3. Application | 0/TBD | Not started | - |
