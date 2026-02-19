@@ -5,16 +5,16 @@
 See: .planning/PROJECT.md (updated 2026-02-18)
 
 **Core value:** Real-time visualization of FM synthesis frequencies mapped to piano keys, so the user can see exactly where their sounds sit on a keyboard.
-**Current focus:** Phase 1 — Audio + Analysis Pipeline
+**Current focus:** Phase 2 — Visualization
 
 ## Current Position
 
-Phase: 1 of 3 (Audio + Analysis Pipeline)
-Plan: 5 of 5 in current phase
-Status: Phase complete
-Last activity: 2026-02-19 — Completed 01-05: State atom, pipeline wiring, REPL-verified end-to-end
+Phase: 2 of 3 (Visualization)
+Plan: 1 of 2 in current phase
+Status: In progress
+Last activity: 2026-02-19 — Completed 02-01: M8 color palette and cljfx window scaffold
 
-Progress: [█████░░░░░] 33%
+Progress: [████████░░] 67%
 
 ## Performance Metrics
 
@@ -28,10 +28,11 @@ Progress: [█████░░░░░] 33%
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 01-audio-analysis-pipeline | 5 | 95 min | 19 min |
+| 02-visualization | 1 | 6 min | 6 min |
 
 **Recent Trend:**
-- Last 5 plans: 3 min, 1 min, 79 min, 2 min, 10 min
-- Trend: Variable (TDD plan with reflection debugging took longer; pipeline wiring was fast)
+- Last 5 plans: 3 min, 1 min, 79 min, 2 min, 10 min, 6 min
+- Trend: Variable (TDD plan with reflection debugging took longer; palette/window scaffold was fast)
 
 *Updated after each plan completion*
 
@@ -63,6 +64,9 @@ Recent decisions affecting current work:
 - [01-05] Undersized first-buffer guard: (when (= (alength samples) fft/fft-size)) silently skips partial startup buffers
 - [01-05] start! throws ex-info on no devices found rather than returning nil
 - [01-05] core/-main does not auto-start capture — prints REPL instructions and stays alive for interactive use
+- [02-01] fx/wrap-defaults does not exist in cljfx 1.9.1 — use :opts with fx/keyword->lifecycle + fx/fn->lifecycle dispatch fn
+- [02-01] Canvas :draw callback used only to capture ref into atom; all drawing deferred to AnimationTimer in Plan 02-02
+- [02-01] Window dimensions fixed at canvas-w=880 / canvas-h=200; resizing is Phase 3+ scope
 
 ### Pending Todos
 
@@ -77,5 +81,5 @@ None yet.
 ## Session Continuity
 
 Last session: 2026-02-19
-Stopped at: Completed 01-05-PLAN.md — Phase 1 complete. Ready to begin Phase 2: Visualization.
+Stopped at: Completed 02-01-PLAN.md — Phase 2 Plan 1 complete. Ready for Plan 02-02: AnimationTimer renderer.
 Resume file: None

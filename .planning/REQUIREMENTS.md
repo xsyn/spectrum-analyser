@@ -23,8 +23,8 @@ Requirements for initial release. Each maps to roadmap phases.
 
 - [ ] **VIS-01**: User sees real-time vertical bars, one per piano key, with height representing amplitude
 - [ ] **VIS-02**: User sees a scrolling spectrogram with piano keys on Y-axis and time on X-axis
-- [ ] **VIS-03**: User can view both bar and scrolling displays simultaneously
-- [ ] **VIS-04**: Displays use M8-inspired pixel aesthetic (dark background, retro/low-res style)
+- [x] **VIS-03**: User can view both bar and scrolling displays simultaneously
+- [x] **VIS-04**: Displays use M8-inspired pixel aesthetic (dark background, retro/low-res style)
 - [ ] **VIS-05**: Piano key labels are visible (at minimum C notes and A4)
 
 ### Application
@@ -74,8 +74,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | ANAL-03 | Phase 1 | Complete |
 | VIS-01 | Phase 2 | Pending |
 | VIS-02 | Phase 2 | Pending |
-| VIS-03 | Phase 2 | Pending |
-| VIS-04 | Phase 2 | Pending |
+| VIS-03 | Phase 2 | Complete |
+| VIS-04 | Phase 2 | Complete |
 | VIS-05 | Phase 2 | Pending |
 | APP-01 | Phase 3 | Pending |
 | APP-02 | Phase 3 | Pending |
