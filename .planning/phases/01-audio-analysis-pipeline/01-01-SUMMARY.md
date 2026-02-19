@@ -137,6 +137,16 @@ Each task was committed atomically:
 
 None — Clojure CLI and OpenJDK 21 were installed automatically via Homebrew. No manual configuration required.
 
+## Self-Check: PASSED
+
+- FOUND: deps.edn
+- FOUND: src/spectrum/core.clj
+- FOUND: src/spectrum/audio/device.clj
+- FOUND: .planning/phases/01-audio-analysis-pipeline/01-01-SUMMARY.md
+- FOUND commit: edd8be6 (Task 1)
+- FOUND commit: 4516550 (Task 2)
+- FOUND commit: 1dde7f2 (metadata)
+
 ---
 *Phase: 01-audio-analysis-pipeline*
 *Completed: 2026-02-18*

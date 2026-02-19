@@ -12,7 +12,7 @@ Three phases from raw audio to a shippable desktop tool. Phase 1 establishes the
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Audio + Analysis Pipeline** - Capture USB audio from M8 and produce a float[88] frequency array per piano key
+- [x] **Phase 1: Audio + Analysis Pipeline** - Capture USB audio from M8 and produce a float[88] frequency array per piano key
 - [ ] **Phase 2: Visualization** - Render both bar view and scrolling spectrogram with M8 pixel aesthetic
 - [ ] **Phase 3: Application** - Ship a responsive desktop window with proper lifecycle and threaded audio
 
@@ -35,7 +35,7 @@ Plans:
 - [x] 01-02-PLAN.md — PCM audio capture thread with TargetDataLine (producer side of pipeline)
 - [x] 01-03-PLAN.md — TDD: Hann-windowed FFT and dB conversion functions (commons-math3)
 - [x] 01-04-PLAN.md — TDD: Logarithmic frequency-to-piano-key mapping (float[88] output)
-- [ ] 01-05-PLAN.md — State atom + pipeline wiring + REPL verification checkpoint
+- [x] 01-05-PLAN.md — State atom + pipeline wiring + REPL verification checkpoint
 
 ### Phase 2: Visualization
 **Goal**: Both visual displays render correctly with M8 aesthetic, driven by live analysis data
@@ -66,6 +66,6 @@ Phases execute in numeric order: 1 → 2 → 3
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Audio + Analysis Pipeline | 4/5 | In Progress|  |
+| 1. Audio + Analysis Pipeline | 5/5 | Complete   | 2026-02-19 |
 | 2. Visualization | 0/TBD | Not started | - |
 | 3. Application | 0/TBD | Not started | - |

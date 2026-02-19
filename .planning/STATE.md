@@ -10,11 +10,11 @@ See: .planning/PROJECT.md (updated 2026-02-18)
 ## Current Position
 
 Phase: 1 of 3 (Audio + Analysis Pipeline)
-Plan: 4 of 5 in current phase
-Status: In progress
-Last activity: 2026-02-19 — Completed 01-04: Logarithmic frequency-to-piano-key mapping
+Plan: 5 of 5 in current phase
+Status: Phase complete
+Last activity: 2026-02-19 — Completed 01-05: State atom, pipeline wiring, REPL-verified end-to-end
 
-Progress: [████░░░░░░] 27%
+Progress: [█████░░░░░] 33%
 
 ## Performance Metrics
 
@@ -27,11 +27,11 @@ Progress: [████░░░░░░] 27%
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| 01-audio-analysis-pipeline | 4 | 85 min | 21 min |
+| 01-audio-analysis-pipeline | 5 | 95 min | 19 min |
 
 **Recent Trend:**
-- Last 5 plans: 3 min, 1 min, 79 min
-- Trend: Variable (TDD plan with reflection debugging took longer)
+- Last 5 plans: 3 min, 1 min, 79 min, 2 min, 10 min
+- Trend: Variable (TDD plan with reflection debugging took longer; pipeline wiring was fast)
 
 *Updated after each plan completion*
 
@@ -58,6 +58,11 @@ Recent decisions affecting current work:
 - [01-04] Key boundaries use geometric mean of adjacent frequencies for correct log-scale spacing
 - [01-04] fft-bins->key-amplitudes precomputes bin->key int[] lookup table at ns load time
 - [01-04] Output is float[88] (not double[]) for memory efficiency in the atom
+- [01-05] spectrum-state is a plain atom (not ref/agent) — reset! is lock-free, safe for single-writer/single-reader
+- [01-05] Hann window pre-allocated as private def at ns load — avoids repeated allocation on 93 Hz hot path
+- [01-05] Undersized first-buffer guard: (when (= (alength samples) fft/fft-size)) silently skips partial startup buffers
+- [01-05] start! throws ex-info on no devices found rather than returning nil
+- [01-05] core/-main does not auto-start capture — prints REPL instructions and stays alive for interactive use
 
 ### Pending Todos
 
@@ -65,12 +70,12 @@ None yet.
 
 ### Blockers/Concerns
 
-- M8 actual USB device name string on macOS unknown — test with real hardware in Phase 1 (still open)
+- M8 actual USB device name string on macOS unknown — still open (REPL verification used non-M8 device; M8 auto-detection pending real hardware)
 - cljfx version compatibility with JDK 21: RESOLVED — cljfx 1.9.1 downloads and runs cleanly with OpenJDK 21
 - Canvas pixel rendering performance may need benchmarking in Phase 2
 
 ## Session Continuity
 
 Last session: 2026-02-19
-Stopped at: Completed 01-04-PLAN.md (Logarithmic frequency-to-piano-key mapping)
+Stopped at: Completed 01-05-PLAN.md — Phase 1 complete. Ready to begin Phase 2: Visualization.
 Resume file: None
