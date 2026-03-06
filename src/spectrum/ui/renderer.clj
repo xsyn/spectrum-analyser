@@ -19,6 +19,18 @@
   "Nanoseconds per frame at 30fps cap."
   (quot 1000000000 30))
 
+;; --- Smoothing ---
+;; Exponential decay for bar fall-off. The display state chases the real spectrum.
+;; Attack is instant (new value higher than display), decay is gradual.
+
+(def ^:private decay-rate
+  "Per-frame multiplier for falling bars. 0.92 gives ~300ms fall from peak to silence at 30fps."
+  0.92)
+
+(def ^:private display-spectrum
+  "Smoothed float[88] of normalized amplitudes for display. Updated each frame."
+  (atom (float-array 88 (float 0.0))))
+
 ;; --- Piano key label data ---
 
 (def ^:private c-key-indices
@@ -43,6 +55,26 @@
   when canvas dimensions are known. Avoids allocation on the animation hot path thereafter."
   (atom nil))
 
+;; --- Smoothing functions ---
+
+(defn- smooth-spectrum!
+  "Update display-spectrum with exponential decay smoothing.
+  Attack: instant (jump to new value if higher). Decay: multiply by decay-rate.
+  Returns the smoothed float[88]."
+  ^floats [^floats raw-spectrum]
+  (let [^floats display @display-spectrum]
+    (dotimes [k 88]
+      (let [db   (double (aget raw-spectrum k))
+            norm (/ (+ db (- db-floor)) (- db-floor))
+            norm (max 0.0 (min 1.0 norm))
+            prev (double (aget display k))
+            ;; Instant attack, gradual decay
+            v    (if (> norm prev)
+                   norm
+                   (* prev decay-rate))]
+        (aset display k (float v))))
+    display))
+
 ;; --- Drawing functions ---
 
 (defn- draw-key-labels-bar!
@@ -60,9 +92,9 @@
 
 (defn- draw-bars!
   "Draw 88 vertical bars on the bar chart canvas.
-  Bar height is proportional to dB amplitude normalised from db-floor (-120) to 0.
+  Uses pre-smoothed normalized values from display-spectrum.
   Bars grow upward from the bottom. Labels drawn at the very bottom."
-  [^Canvas canvas ^floats spectrum]
+  [^Canvas canvas ^floats smoothed]
   (let [gc    (.getGraphicsContext2D canvas)
         w     (.getWidth canvas)
         h     (.getHeight canvas)
@@ -72,12 +104,9 @@
     ;; Clear to black
     (.setFill gc palette/bg-color)
     (.fillRect gc 0.0 0.0 w h)
-    ;; Draw 88 bars
+    ;; Draw 88 bars using smoothed normalized values
     (dotimes [k 88]
-      (let [db    (double (aget spectrum k))
-            ;; Normalise: [-120, 0] -> [0, 1]
-            norm  (/ (+ db (- db-floor)) (- db-floor))
-            norm  (max 0.0 (min 1.0 norm))
+      (let [norm  (double (aget smoothed k))
             bar-h (* draw-h norm)
             x     (* (double k) bar-w)
             y     (- draw-h bar-h)]
@@ -114,9 +143,12 @@
         w     (long (.getWidth canvas))
         h     (long (.getHeight canvas))
         col-w 1]
-    ;; Lazy-init scroll buffer on first frame when dimensions are known
-    (when (nil? @scroll-buf)
-      (reset! scroll-buf (WritableImage. w h)))
+    ;; Ensure scroll buffer matches current canvas dimensions (handles init + resize)
+    (let [buf @scroll-buf]
+      (when (or (nil? buf)
+                (not= (long (.getWidth ^WritableImage buf)) w)
+                (not= (long (.getHeight ^WritableImage buf)) h))
+        (reset! scroll-buf (WritableImage. w h))))
     ;; Step 1: Snapshot current canvas to buffer
     (.snapshot canvas nil ^WritableImage @scroll-buf)
     ;; Step 2: Draw shifted 1px to the left
@@ -138,6 +170,115 @@
     ;; Step 4: Overlay labels on left edge
     (draw-spectrogram-labels! gc (double h))))
 
+;; --- Waveform drawing ---
+
+(def ^:private wave-color
+  "Green waveform line color."
+  (Color/rgb 0 220 100))
+
+(def ^:private wave-center-color
+  "Dim line for the center zero-crossing."
+  (Color/rgb 40 40 40))
+
+(defn- draw-waveform!
+  "Draw real-time waveform from raw PCM samples.
+  Downsamples to canvas width, draws as connected line segments."
+  [^Canvas canvas ^floats samples]
+  (let [gc (.getGraphicsContext2D canvas)
+        w  (.getWidth canvas)
+        h  (.getHeight canvas)
+        n  (alength samples)
+        mid (/ h 2.0)]
+    ;; Clear to black
+    (.setFill gc palette/bg-color)
+    (.fillRect gc 0.0 0.0 w h)
+    ;; Draw center line
+    (.setStroke gc wave-center-color)
+    (.setLineWidth gc 1.0)
+    (.strokeLine gc 0.0 mid w mid)
+    ;; Draw waveform
+    (.setStroke gc wave-color)
+    (.setLineWidth gc 1.0)
+    (.beginPath gc)
+    (let [iw (int w)
+          step (/ (double n) (double iw))]
+      (dotimes [px iw]
+        (let [si (int (* (double px) step))
+              si (min si (dec n))
+              s  (double (aget samples si))
+              y  (- mid (* s mid))]
+          (if (zero? px)
+            (.moveTo gc (double px) y)
+            (.lineTo gc (double px) y)))))
+    (.stroke gc)
+    ;; Label
+    (.setFont gc label-font)
+    (.setFill gc palette/label-color)
+    (.fillText gc "WAVEFORM" 4.0 12.0)))
+
+;; --- Loudness meter drawing ---
+
+(def ^:private loudness-font
+  (Font/font "Monospaced" 14))
+
+(def ^:private peak-warn-color
+  "Yellow for high peak levels."
+  (Color/rgb 255 200 0))
+
+(def ^:private peak-clip-color
+  "Red for clipping."
+  (Color/rgb 255 40 40))
+
+(defn- db-from-linear ^double [^double v]
+  (if (<= v 0.0)
+    -120.0
+    (* 20.0 (Math/log10 v))))
+
+(defn- draw-loudness!
+  "Draw a simple loudness meter with peak and RMS bar + dB readout."
+  [^Canvas canvas peak-rms]
+  (let [gc    (.getGraphicsContext2D canvas)
+        w     (.getWidth canvas)
+        h     (.getHeight canvas)
+        {:keys [peak rms]} peak-rms
+        peak  (double (or peak 0.0))
+        rms   (double (or rms 0.0))
+        peak-db (db-from-linear peak)
+        rms-db  (db-from-linear rms)
+        ;; Normalize to [0, 1] range from -60dB to 0dB for the bar
+        norm-fn (fn [^double db] (max 0.0 (min 1.0 (/ (+ db 60.0) 60.0))))
+        peak-n  (norm-fn peak-db)
+        rms-n   (norm-fn rms-db)
+        bar-y   4.0
+        bar-h   (- (/ h 2.0) 6.0)
+        label-x (- w 120.0)]
+    ;; Clear to black
+    (.setFill gc palette/bg-color)
+    (.fillRect gc 0.0 0.0 w h)
+    ;; RMS bar (full width = w - 130 for label space)
+    (let [bar-w (- w 130.0)]
+      ;; RMS bar background
+      (.setFill gc (Color/rgb 20 20 20))
+      (.fillRect gc 4.0 bar-y bar-w bar-h)
+      ;; RMS fill
+      (.setFill gc (Color/rgb 0 180 80))
+      (.fillRect gc 4.0 bar-y (* bar-w rms-n) bar-h)
+      ;; Peak indicator line
+      (let [peak-x (+ 4.0 (* bar-w peak-n))]
+        (.setStroke gc (if (> peak 0.95) peak-clip-color
+                           (if (> peak 0.7) peak-warn-color
+                               (Color/rgb 200 200 200))))
+        (.setLineWidth gc 2.0)
+        (.strokeLine gc peak-x bar-y peak-x (+ bar-y bar-h)))
+      ;; Second row: labels
+      (.setFont gc loudness-font)
+      (.setFill gc palette/label-color)
+      (.fillText gc (format "PEAK %6.1f dB" peak-db) label-x 16.0)
+      (.fillText gc (format " RMS %6.1f dB" rms-db) label-x 34.0)
+      ;; Module label
+      (.setFont gc label-font)
+      (.fillText gc "LOUDNESS" 4.0 (- h 4.0)))))
+
 ;; --- Render loop ---
 
 (defn start-render-loop!
@@ -151,12 +292,22 @@
                        (let [last-t (long @last-frame)]
                          (when (>= (- (long now) last-t) nanos-per-frame)
                            (reset! last-frame (long now))
-                           (let [spectrum @state/spectrum-state
-                                 bar-c    @window/bar-canvas-atom
-                                 spec-c   @window/spec-canvas-atom]
-                             (when (and bar-c spec-c)
-                               (draw-bars! bar-c spectrum)
-                               (draw-spectrogram! spec-c spectrum)))))))]
+                           (let [spectrum  @state/spectrum-state
+                                 waveform  @state/waveform-state
+                                 peak-rms  @state/peak-state
+                                 bar-c     @window/bar-canvas-atom
+                                 spec-c    @window/spec-canvas-atom
+                                 wave-c    @window/wave-canvas-atom
+                                 loud-c    @window/loudness-canvas-atom]
+                             (when bar-c
+                               (let [smoothed (smooth-spectrum! spectrum)]
+                                 (draw-bars! bar-c smoothed)))
+                             (when spec-c
+                               (draw-spectrogram! spec-c spectrum))
+                             (when wave-c
+                               (draw-waveform! wave-c waveform))
+                             (when loud-c
+                               (draw-loudness! loud-c peak-rms)))))))]
     (.start timer)
     timer))
 

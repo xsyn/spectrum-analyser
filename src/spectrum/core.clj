@@ -21,8 +21,11 @@
   (let [_renderer (window/open-window!)]
     ;; Brief delay for canvas :draw callbacks to fire and populate atoms
     (Thread/sleep 500)
-    (let [timer (renderer/start-render-loop!)]
-      (reset! render-timer timer))
+    ;; AnimationTimer.start() must be called on the FX Application Thread
+    (Platform/runLater
+      (fn []
+        (let [timer (renderer/start-render-loop!)]
+          (reset! render-timer timer))))
     (state/start!)))
 
 (defn shutdown!
@@ -30,7 +33,9 @@
   []
   (state/stop!)
   (when-let [timer @render-timer]
-    (renderer/stop-render-loop! timer)
+    (Platform/runLater
+      (fn []
+        (renderer/stop-render-loop! timer)))
     (reset! render-timer nil)))
 
 ;; --- Entry point ---
